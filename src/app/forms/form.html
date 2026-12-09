@@ -1,0 +1,41 @@
+
+<h1>User registration</h1>
+
+<form [formRoot]="userForm">
+  <div>
+    <label for="firstName">First name</label>
+    <input id="firstName" type="text" [formField]="userForm.firstName" autocomplete="given-name">
+    @if (userForm.firstName().touched() && userForm.firstName().invalid()) {
+      @for (error of userForm.firstName().errors(); track error) {
+        <p role="alert">{{ error.message }}</p>
+      }
+    }
+  </div>
+
+  <div>
+    <label for="lastName">Last name</label>
+    <input id="lastName" type="text" [formField]="userForm.lastName" autocomplete="family-name">
+    @if (userForm.lastName().touched() && userForm.lastName().invalid()) {
+      @for (error of userForm.lastName().errors(); track error) {
+        <p role="alert">{{ error.message }}</p>
+      }
+    }
+  </div>
+
+  <div>
+    <label for="age">Age</label>
+    <input id="age" type="number" [formField]="userForm.age">
+  </div>
+
+  <fieldset>
+    <legend>Hobbies</legend>
+    @for (hobby of userForm.hobbies; track $index) {
+      <div>
+        <label [for]="'hobby-' + $index">Hobby {{ $index + 1 }}</label>
+        <input [id]="'hobby-' + $index" type="text" [formField]="hobby">
+      </div>
+    }
+  </fieldset>
+
+  <button type="submit" [disabled]="userForm().submitting()">Register</button>
+</form>
